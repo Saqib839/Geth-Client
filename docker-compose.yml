@@ -1,0 +1,132 @@
+services:
+  # Validator Node 1
+  validator-1:
+    image: ethereum/client-go:v1.13.5
+    container_name: src-chain-validator-1
+    command:
+      - --datadir=/data
+      - --networkid=2024
+      - --http
+      - --http.addr=0.0.0.0
+      - --http.port=8545
+      - --http.api=eth,net,web3,personal,admin,miner,txpool
+      - --http.corsdomain=*
+      - --http.vhosts=*
+      - --ws
+      - --ws.addr=0.0.0.0
+      - --ws.port=8546
+      - --ws.api=eth,net,web3,personal,admin,miner,txpool
+      - --ws.origins=*
+      - --allow-insecure-unlock
+      - --mine
+      - --miner.etherbase=0xDAeF06C0f7824467d497612F1B0F81FECc47AeAe
+      - --unlock=0xDAeF06C0f7824467d497612F1B0F81FECc47AeAe
+      - --password=/data/password.txt
+      - --nodiscover
+      - --maxpeers=2
+      - --port=30303
+      - --ipcdisable
+    ports:
+      - "8545:8545"
+      - "8546:8546"
+      - "30303:30303"
+    volumes:
+      - ./validator1-data:/data
+      - ./config/genesis.json:/data/genesis.json:ro
+      - ./config/password.txt:/data/password.txt:ro
+    networks:
+      src-chain:
+        ipv4_address: 172.20.0.10
+    environment:
+      - NODE_NAME=validator-1
+
+  # Validator Node 2
+  validator-2:
+    image: ethereum/client-go:v1.13.5
+    container_name: src-chain-validator-2
+    command:
+      - --datadir=/data
+      - --networkid=2024
+      - --http
+      - --http.addr=0.0.0.0
+      - --http.port=8545
+      - --http.api=eth,net,web3,personal,admin,miner,txpool
+      - --http.corsdomain=*
+      - --http.vhosts=*
+      - --ws
+      - --ws.addr=0.0.0.0
+      - --ws.port=8546
+      - --ws.api=eth,net,web3,personal,admin,miner,txpool
+      - --ws.origins=*
+      - --allow-insecure-unlock
+      - --mine
+      - --miner.etherbase=0xEBa385aF942f897266Dbd1cDCEF095D761fCb175
+      - --unlock=0xEBa385aF942f897266Dbd1cDCEF095D761fCb175
+      - --password=/data/password.txt
+      - --nodiscover
+      - --maxpeers=2
+      - --port=30303
+      - --bootnodes=enode://a0fbbb9a1f62eb902eab215d224e30fa9b6eb3017ec824e490185a3dc4b2d2055c6dabd66a8d13360cd63852a67126504507478707eae0d368bf688f66474f8c@172.20.0.10:30303
+      - --ipcdisable
+    ports:
+      - "8547:8545"
+      - "8548:8546"
+      - "30304:30303"
+    volumes:
+      - ./validator2-data:/data
+      - ./config/genesis.json:/data/genesis.json:ro
+      - ./config/password.txt:/data/password.txt:ro
+    networks:
+      src-chain:
+        ipv4_address: 172.20.0.11
+    depends_on:
+      - validator-1
+    environment:
+      - NODE_NAME=validator-2
+
+  # RPC Node (Non-validator)
+  rpc-node:
+    image: ethereum/client-go:v1.13.5
+    container_name: src-chain-rpc-node
+    command:
+      - --datadir=/data
+      - --networkid=2024
+      - --http
+      - --http.addr=0.0.0.0
+      - --http.port=8545
+      - --http.api=eth,net,web3,personal,admin,txpool
+      - --http.corsdomain=*
+      - --http.vhosts=*
+      - --ws
+      - --ws.addr=0.0.0.0
+      - --ws.port=8546
+      - --ws.api=eth,net,web3,personal,admin,txpool
+      - --ws.origins=*
+      - --allow-insecure-unlock
+      - --nodiscover
+      - --maxpeers=2
+      - --port=30303
+      - --ipcdisable
+    ports:
+      - "8549:8545"
+      - "8550:8546"
+      - "30305:30303"
+    volumes:
+      - ./rpc-node-data:/data
+      - ./config/genesis.json:/data/genesis.json:ro
+    networks:
+      src-chain:
+        ipv4_address: 172.20.0.12
+    depends_on:
+      - validator-1
+    environment:
+      - NODE_NAME=rpc-node
+
+networks:
+  src-chain:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+

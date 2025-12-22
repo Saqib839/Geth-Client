@@ -1,0 +1,50 @@
+{
+  "config": {
+    "chainId": 2024,
+    "homesteadBlock": 0,
+    "eip150Block": 0,
+    "eip155Block": 0,
+    "eip158Block": 0,
+    "byzantiumBlock": 0,
+    "constantinopleBlock": 0,
+    "petersburgBlock": 0,
+    "istanbulBlock": 0,
+    "berlinBlock": 0,
+    "londonBlock": 0,
+    "clique": {
+      "period": 5,
+      "epoch": 30000
+    }
+  },
+  "difficulty": "0x1",
+  "gasLimit": "0x8000000",
+  "extraData": "0x0000000000000000000000000000000000000000000000000000000000000000DAeF06C0f7824467d497612F1B0F81FECc47AeAeEBa385aF942f897266Dbd1cDCEF095D761fCb1750000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "alloc": {
+    "0x19780df188f4a62e727dba9fb38af6622a848dab": {
+      "balance": "1000000000000000000000000000",
+      "comment": "Company Treasury - 1,000,000,000 SRC (1 billion) - Total Supply"
+    },
+    "0xDAeF06C0f7824467d497612F1B0F81FECc47AeAe": {
+      "balance": "1000000000000000000000000",
+      "comment": "Validator-1 - 1,000,000 SRC for operations"
+    },
+    "0xEBa385aF942f897266Dbd1cDCEF095D761fCb175": {
+      "balance": "1000000000000000000000000",
+      "comment": "Validator-2 - 1,000,000 SRC for operations"
+    }
+  },
+  "_comment": {
+    "token": {
+      "name": "SRC",
+      "symbol": "SRC",
+      "decimals": 18,
+      "totalSupply": "1000000000000000000000000000",
+      "description": "Native SRC token configured in genesis. Token name and symbol should be set via client configuration."
+    },
+    "allocation": {
+      "treasury": "1,000,000,000 SRC (1 billion) - 100% of total supply",
+      "validators": "1,000,000 SRC each for operational expenses",
+      "note": "Replace TREASURY_WALLET_ADDRESS_PLACEHOLDER with actual treasury wallet address"
+    }
+  }
+}
