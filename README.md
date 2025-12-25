@@ -148,6 +148,12 @@ chmod +x scripts/setup.sh
 ./scripts/setup.sh
 ```
 
+```bash
+  sudo docker ps
+  sudo docker-compose up
+  sudo ./scripts/setup.sh
+```
+
 **What Happens**:
 1. ✅ Checks Docker installation
 2. ✅ Initializes validator accounts (if not already done)
