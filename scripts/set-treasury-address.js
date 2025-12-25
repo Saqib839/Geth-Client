@@ -1,12 +1,14 @@
 const fs = require("fs");
 const path = require("path");
 
-// Configuration
-const TREASURY_ADDRESS = process.env.TREASURY_ADDRESS;
+// Configuration from environment
+const TREASURY_ADDRESS = process.env.TREASURY_ADDRESS || process.argv[2];
 
 if (!TREASURY_ADDRESS) {
-    console.error("Error: TREASURY_ADDRESS environment variable must be set");
-    console.error("Usage: TREASURY_ADDRESS=0x... node scripts/set-treasury-address.js");
+    console.error("Error: TREASURY_ADDRESS not set");
+    console.error("Usage: npm run set-treasury");
+    console.error("   Or: TREASURY_ADDRESS=0x... npm run set-treasury");
+    console.error("   Or set TREASURY_ADDRESS in .env file");
     process.exit(1);
 }
 

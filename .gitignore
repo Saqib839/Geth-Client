@@ -1,36 +1,29 @@
-# Dependencies
-node_modules/
-package-lock.json
-yarn.lock
-
-# Hardhat files
-cache/
-artifacts/
-typechain/
-typechain-types/
-
-# Environment variables
+# Environment
 .env
-.env.local
 
-# Docker volumes
+# Node modules
+node_modules/
+
+# Blockchain data
 validator1-data/
 validator2-data/
 rpc-node-data/
-validator3-data/
 
-# Deployment files
+# Build artifacts
+artifacts/
+cache/
 deployments/
+
+# Logs
 *.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
 
 # IDE
 .vscode/
 .idea/
 *.swp
 *.swo
-*~
-
-# OS
-.DS_Store
-Thumbs.db
-

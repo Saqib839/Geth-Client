@@ -33,7 +33,7 @@ async function testChain() {
             const block = await provider.getBlock(blockNumber);
             console.log(`  ✓ Block Hash: ${block.hash}`);
             console.log(`  ✓ Block Time: ${new Date(Number(block.timestamp) * 1000).toISOString()}`);
-            console.log(`  ✓ Transactions: ${block.transactions.length}`);
+            console.log(`  ✓ Current Block Transactions: ${block.transactions.length}`);
             
             // Test 4: Get peer count
             try {

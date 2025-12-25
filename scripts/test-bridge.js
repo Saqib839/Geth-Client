@@ -2,8 +2,8 @@ const { ethers } = require("ethers");
 const fs = require("fs");
 const path = require("path");
 
-// Configuration
-const RPC_URL = process.env.RPC_URL || "http://localhost:8545";
+// Configuration from environment
+const RPC_URL = process.env.RPC_URL || process.env.RPC_URL_VALIDATOR1 || "http://localhost:8545";
 const PRIVATE_KEY = process.env.PRIVATE_KEY;
 const BRIDGE_ADDRESS = process.env.BRIDGE_ADDRESS;
 

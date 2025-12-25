@@ -2,10 +2,10 @@ const { ethers } = require("ethers");
 const fs = require("fs");
 const path = require("path");
 
-// Configuration
-const RPC_URL = process.env.RPC_URL || "http://localhost:8545";
+// Configuration from environment
+const RPC_URL = process.env.RPC_URL || process.env.RPC_URL_RPC_NODE || "http://localhost:8549";
 const TREASURY_PRIVATE_KEY = process.env.TREASURY_PRIVATE_KEY;
-const RECIPIENT_ADDRESS = process.env.RECIPIENT_ADDRESS;
+const RECIPIENT_ADDRESS = process.env.RECIPIENT_ADDRESS || process.env.TO_ADDRESS;
 const AMOUNT = process.env.AMOUNT || "1000000"; // Default: 1M SRC
 
 async function transferFromTreasury() {

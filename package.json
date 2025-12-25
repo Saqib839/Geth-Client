@@ -5,12 +5,27 @@
   "main": "scripts/deploy-contracts.js",
   "scripts": {
     "setup": "./scripts/setup.sh",
-    "deploy": "node scripts/deploy-contracts.js",
-    "test-chain": "node scripts/test-chain.js",
+    "start": "docker-compose up -d",
+    "stop": "docker-compose down",
+    "restart": "docker-compose down && docker-compose up -d",
+    "status": "docker-compose ps",
+    "logs": "docker-compose logs -f",
+    "logs:validator1": "docker-compose logs -f validator-1",
+    "logs:validator2": "docker-compose logs -f validator-2",
+    "logs:rpc": "docker-compose logs -f rpc-node",
+    "connect": "./scripts/connect-validators.sh",
+    "deploy": "node -r dotenv/config scripts/deploy-contracts.js",
+    "deploy:contract": "node -r dotenv/config scripts/deploy-smart-contract.js",
+    "test": "node scripts/test-chain.js",
+    "test:chain": "node scripts/test-chain.js",
+    "test:bridge": "node -r dotenv/config scripts/test-bridge.js",
     "compile": "hardhat compile",
-    "set-treasury": "node scripts/set-treasury-address.js",
-    "transfer-from-treasury": "node scripts/transfer-from-treasury.js",
-    "test-bridge": "node scripts/test-bridge.js"
+    "set-treasury": "node -r dotenv/config scripts/set-treasury-address.js",
+    "transfer": "node -r dotenv/config scripts/transfer-from-treasury.js",
+    "balance": "node -r dotenv/config scripts/check-balance.js",
+    "balance:check": "node -r dotenv/config scripts/check-balance.js",
+    "validator-key": "node scripts/get-validator-key.js",
+    "init-env": "cp .env.example .env && echo 'Created .env file. Please edit it with your values.'"
   },
   "keywords": [
     "src-chain",
@@ -21,6 +36,7 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
+    "dotenv": "^17.2.3",
     "ethers": "^6.8.0"
   },
   "devDependencies": {
@@ -28,4 +44,3 @@
     "hardhat": "^2.19.0"
   }
 }
-

@@ -41,8 +41,20 @@ fi
 echo -e "${GREEN}✓${NC} Docker and Docker Compose are installed"
 echo -e "${GREEN}✓${NC} Docker daemon is running"
 
+# Get absolute path for volumes
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+
 # Create config directory if it doesn't exist
 mkdir -p config
+
+# Load environment variables from .env if it exists
+if [ -f "$PROJECT_DIR/.env" ]; then
+    source "$PROJECT_DIR/.env"
+fi
+
+# Set default password if not in .env
+VALIDATOR_PASSWORD=${VALIDATOR_PASSWORD:-password123}
 
 # Check if genesis.json exists
 if [ ! -f config/genesis.json ]; then
@@ -54,15 +66,9 @@ fi
 # Initialize validator accounts if they don't exist
 echo -e "\n${YELLOW}Initializing validator accounts...${NC}"
 
-# Create password file if it doesn't exist
-if [ ! -f config/password.txt ]; then
-    echo "password123" > config/password.txt
-    echo -e "${GREEN}✓${NC} Created password file"
-fi
-
-# Get absolute path for volumes
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+# Create password file from .env or use default
+echo "$VALIDATOR_PASSWORD" > config/password.txt
+echo -e "${GREEN}✓${NC} Created/updated password file from .env"
 
 # Initialize validator 1
 if [ ! -d "$PROJECT_DIR/validator1-data" ] || [ ! -d "$PROJECT_DIR/validator1-data/geth" ]; then

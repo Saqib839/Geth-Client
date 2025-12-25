@@ -2,11 +2,22 @@ const { ethers } = require("ethers");
 const fs = require("fs");
 const path = require("path");
 
-// Configuration
-const RPC_URL = process.env.RPC_URL || "http://localhost:8545";
-const PRIVATE_KEY = process.env.PRIVATE_KEY || "0x0000000000000000000000000000000000000000000000000000000000000001";
-const TREASURY_ADDRESS = process.env.TREASURY_ADDRESS || process.env.PRIVATE_KEY ? 
-    new ethers.Wallet(PRIVATE_KEY).address : "0x0000000000000000000000000000000000000000";
+// Configuration from environment
+const RPC_URL = process.env.RPC_URL || process.env.RPC_URL_VALIDATOR1 || "http://localhost:8545";
+const PRIVATE_KEY = process.env.PRIVATE_KEY;
+const TREASURY_ADDRESS = process.env.TREASURY_ADDRESS;
+
+if (!PRIVATE_KEY) {
+    console.error("Error: PRIVATE_KEY not set in .env file");
+    console.error("Please set PRIVATE_KEY in .env file");
+    process.exit(1);
+}
+
+if (!TREASURY_ADDRESS) {
+    console.error("Error: TREASURY_ADDRESS not set in .env file");
+    console.error("Please set TREASURY_ADDRESS in .env file");
+    process.exit(1);
+}
 
 async function deployContracts() {
     console.log("=========================================");
