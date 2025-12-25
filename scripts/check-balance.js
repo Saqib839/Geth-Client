@@ -2,7 +2,7 @@ const { ethers } = require("ethers");
 
 // Configuration from environment
 const RPC_URL = process.env.RPC_URL || "http://localhost:8549";
-const ADDRESS = process.env.ADDRESS || process.argv[2];
+const ADDRESS = process.env.CHECK_BALANCE_ADDRESS || process.argv[2];
 
 if (!ADDRESS) {
     console.error("Error: Address required");

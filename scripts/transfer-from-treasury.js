@@ -6,7 +6,7 @@ const path = require("path");
 const RPC_URL = process.env.RPC_URL || process.env.RPC_URL_RPC_NODE || "http://localhost:8549";
 const TREASURY_PRIVATE_KEY = process.env.TREASURY_PRIVATE_KEY;
 const TREASURY_ADDRESS = process.env.TREASURY_ADDRESS;
-const RECIPIENT_ADDRESS = process.env.RECIPIENT_ADDRESS || process.env.TO_ADDRESS;
+const RECIPIENT_ADDRESS = process.env.RECIPIENT_ADDRESS;
 const AMOUNT = process.env.AMOUNT || "1000000"; // Default: 1M SRC
 
 async function transferFromTreasury() {
