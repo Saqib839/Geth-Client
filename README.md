@@ -205,6 +205,8 @@ curl -X POST http://localhost:8545 \
 ```bash
 # Replace with your treasury address from Step 4
 TREASURY_ADDRESS=0x19780df188f4a62e727dba9fb38af6622a848dab
+TREASURY_ADDRESS=0xdCA03dF5864603c364f0B91715228Ee79d54b6a6
+
 
 # Check treasury balance
 curl -X POST http://localhost:8545 \

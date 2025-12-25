@@ -19,8 +19,8 @@ services:
       - --ws.origins=*
       - --allow-insecure-unlock
       - --mine
-      - --miner.etherbase=0xDAeF06C0f7824467d497612F1B0F81FECc47AeAe
-      - --unlock=0xDAeF06C0f7824467d497612F1B0F81FECc47AeAe
+      - --miner.etherbase=0x58442e5F81dF6Ee374B1a5a4835019EAD3968223
+      - --unlock=0x58442e5F81dF6Ee374B1a5a4835019EAD3968223
       - --password=/data/password.txt
       - --nodiscover
       - --maxpeers=2
@@ -60,8 +60,8 @@ services:
       - --ws.origins=*
       - --allow-insecure-unlock
       - --mine
-      - --miner.etherbase=0xEBa385aF942f897266Dbd1cDCEF095D761fCb175
-      - --unlock=0xEBa385aF942f897266Dbd1cDCEF095D761fCb175
+      - --miner.etherbase=0x72617972142c685419F024032f55dD411247EF7a
+      - --unlock=0x72617972142c685419F024032f55dD411247EF7a
       - --password=/data/password.txt
       - --nodiscover
       - --maxpeers=2
