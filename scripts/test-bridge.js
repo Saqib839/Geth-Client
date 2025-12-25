@@ -5,7 +5,7 @@ const path = require("path");
 // Configuration from environment
 const RPC_URL = process.env.RPC_URL || process.env.RPC_URL_VALIDATOR1 || "http://localhost:8545";
 const PRIVATE_KEY = process.env.PRIVATE_KEY;
-const BRIDGE_ADDRESS = process.env.BRIDGE_ADDRESS;
+const BRIDGE_ADDRESS = process.env.BRIDGE_ADDRESS || process.argv[2];
 
 async function testBridge() {
     console.log("=========================================");
