@@ -62,6 +62,35 @@ Before you begin, ensure you have the following installed:
 
 ---
 
+## 🎨 Web UI (Recommended)
+
+**Quick Start with Web Interface**:
+
+```bash
+# Install dependencies
+npm install
+
+# Start blockchain
+npm run start
+
+# Start web UI (in another terminal)
+npm run ui
+```
+
+Then open **http://localhost:3000** in your browser!
+
+The UI provides:
+- ✅ Start/Stop blockchain
+- ✅ Send transactions
+- ✅ Deploy contracts
+- ✅ Monitor network
+- ✅ Add new nodes
+- ✅ Check balances
+
+See [UI.md](UI.md) for full UI documentation.
+
+---
+
 ## 🚀 Step-by-Step Setup Guide
 
 ### Step 1: Clone the Repository

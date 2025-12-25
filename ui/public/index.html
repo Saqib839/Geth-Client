@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRC Chain - Blockchain Management UI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 SRC Chain Management</h1>
+            <p>Chain ID: 2024 | Network Management Dashboard</p>
+        </header>
+
+        <!-- Status Bar -->
+        <div class="status-bar" id="statusBar">
+            <div class="status-item">
+                <span class="status-label">Status:</span>
+                <span class="status-value" id="chainStatus">Checking...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Block:</span>
+                <span class="status-value" id="currentBlock">-</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Peers:</span>
+                <span class="status-value" id="peerCount">-</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Active Nodes:</span>
+                <span class="status-value" id="activeNodeCount">-</span>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('dashboard')">Dashboard</button>
+            <button class="tab-btn" onclick="showTab('chain')">Chain Control</button>
+            <button class="tab-btn" onclick="showTab('transaction')">Send Transaction</button>
+            <button class="tab-btn" onclick="showTab('contract')">Deploy Contract</button>
+            <button class="tab-btn" onclick="showTab('nodes')">Manage Nodes</button>
+            <button class="tab-btn" onclick="showTab('tests')">Tests</button>
+            <button class="tab-btn" onclick="showTab('logs')">Logs</button>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <h2>📊 Network Dashboard</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Network Info</h3>
+                    <div id="networkInfo">Loading...</div>
+                </div>
+                
+                <div class="card">
+                    <h3>Latest Block</h3>
+                    <div id="blockInfo">Loading...</div>
+                </div>
+                
+                <div class="card">
+                    <h3>Container Status</h3>
+                    <div id="containerStatus">Loading...</div>
+                </div>
+                
+                <div class="card">
+                    <h3>Active Nodes</h3>
+                    <div id="activeNodesInfo">Loading...</div>
+                </div>
+                
+                <div class="card">
+                    <h3>Account Balance</h3>
+                    <div class="form-group">
+                        <input type="text" id="balanceAddress" placeholder="0x..." class="input">
+                        <button onclick="checkBalance()" class="btn btn-primary">Check</button>
+                    </div>
+                    <div id="balanceResult"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chain Control Tab -->
+        <div id="chain" class="tab-content">
+            <h2>⚙️ Chain Control</h2>
+            
+            <div class="card">
+                <h3>Start/Stop Blockchain</h3>
+                <div class="button-group">
+                    <button onclick="startChain()" class="btn btn-success">▶ Start Chain</button>
+                    <button onclick="stopChain()" class="btn btn-danger">⏹ Stop Chain</button>
+                    <button onclick="connectNodes()" class="btn btn-info">🔗 Connect Nodes</button>
+                </div>
+                <div id="chainControlResult"></div>
+            </div>
+
+            <div class="card">
+                <h3>Container Status</h3>
+                <div id="containersList"></div>
+            </div>
+        </div>
+
+        <!-- Transaction Tab -->
+        <div id="transaction" class="tab-content">
+            <h2>💸 Send Transaction</h2>
+            
+            <div class="card">
+                <form id="transactionForm" onsubmit="sendTransaction(event)">
+                    <div class="form-group">
+                        <label>From (Private Key):</label>
+                        <input type="text" id="txPrivateKey" placeholder="0x..." class="input" required>
+                        <small>⚠️ Never share your private key!</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>To Address:</label>
+                        <input type="text" id="txToAddress" placeholder="0x..." class="input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Amount (SRC):</label>
+                        <input type="number" id="txAmount" placeholder="1.0" step="0.000000000000000001" class="input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>RPC URL:</label>
+                        <select id="txRpcUrl" class="input">
+                            <option value="http://localhost:8549">RPC Node (8549)</option>
+                            <option value="http://localhost:8545">Validator-1 (8545)</option>
+                            <option value="http://localhost:8547">Validator-2 (8547)</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Send Transaction</button>
+                </form>
+                
+                <div id="transactionResult"></div>
+            </div>
+
+            <div class="card">
+                <h3>Check Transaction</h3>
+                <div class="form-group">
+                    <input type="text" id="checkTxHash" placeholder="Transaction Hash" class="input">
+                    <button onclick="checkTransaction()" class="btn btn-primary">Check</button>
+                </div>
+                <div id="transactionCheckResult"></div>
+            </div>
+        </div>
+
+        <!-- Contract Tab -->
+        <div id="contract" class="tab-content">
+            <h2>📦 Deploy Contract</h2>
+            
+            <div class="card">
+                <form id="contractForm" onsubmit="deployContract(event)">
+                    <div class="form-group">
+                        <label>Private Key:</label>
+                        <input type="text" id="contractPrivateKey" placeholder="0x..." class="input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Contract Path:</label>
+                        <input type="text" id="contractPath" placeholder="contracts/MyContract.sol" class="input" required>
+                        <small>Make sure contract is compiled first: npm run compile</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Constructor Arguments (JSON array, optional):</label>
+                        <input type="text" id="constructorArgs" placeholder='["arg1", "arg2"]' class="input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>RPC URL:</label>
+                        <select id="contractRpcUrl" class="input">
+                            <option value="http://localhost:8549">RPC Node (8549)</option>
+                            <option value="http://localhost:8545">Validator-1 (8545)</option>
+                            <option value="http://localhost:8547">Validator-2 (8547)</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Deploy Contract</button>
+                </form>
+                
+                <div id="contractResult"></div>
+            </div>
+        </div>
+
+        <!-- Nodes Tab -->
+        <div id="nodes" class="tab-content">
+            <h2>🖥️ Manage Nodes</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Node Configuration</h3>
+                    <form id="nodeConfigForm" onsubmit="configureNodes(event)">
+                        <div class="form-group">
+                            <label>Number of Validators:</label>
+                            <input type="number" id="numValidators" value="2" min="1" max="10" class="input" required>
+                            <small>Default: 2 validators</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Number of RPC Nodes:</label>
+                            <input type="number" id="numRpcNodes" value="1" min="0" max="10" class="input" required>
+                            <small>Default: 1 RPC node</small>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Configure Nodes</button>
+                    </form>
+                    <div id="nodeConfigResult"></div>
+                </div>
+                
+                <div class="card">
+                    <h3>Add New Node</h3>
+                    <form id="nodeForm" onsubmit="addNode(event)">
+                        <div class="form-group">
+                            <label>Node Name:</label>
+                            <input type="text" id="nodeName" placeholder="validator-3" class="input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Node Type:</label>
+                            <select id="nodeType" class="input" onchange="toggleValidatorAddress()">
+                                <option value="rpc">RPC Node</option>
+                                <option value="validator">Validator Node</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group" id="validatorAddressGroup" style="display: none;">
+                            <label>Validator Address:</label>
+                            <input type="text" id="validatorAddress" placeholder="0x..." class="input">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Add Node</button>
+                    </form>
+                    
+                    <div id="nodeResult"></div>
+                </div>
+                
+                <div class="card">
+                    <h3>Node Information</h3>
+                    <div id="nodesInfo">Loading...</div>
+                    <button onclick="loadNodesInfo()" class="btn btn-info" style="margin-top: 10px;">Refresh</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tests Tab -->
+        <div id="tests" class="tab-content">
+            <h2>🧪 Run Tests</h2>
+            
+            <div class="card">
+                <h3>Test Runner</h3>
+                <div class="form-group">
+                    <label>Test Type:</label>
+                    <select id="testType" class="input">
+                        <option value="chain">Chain Test</option>
+                        <option value="bridge">Bridge Test</option>
+                        <option value="all">All Tests</option>
+                    </select>
+                </div>
+                
+                <button onclick="runTests()" class="btn btn-primary">Run Tests</button>
+                
+                <div id="testResult" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+
+        <!-- Logs Tab -->
+        <div id="logs" class="tab-content">
+            <h2>📋 View Logs</h2>
+            
+            <div class="card">
+                <h3>Container Logs</h3>
+                <div class="form-group">
+                    <label>Select Container:</label>
+                    <select id="logContainer" class="input">
+                        <option value="">All Containers</option>
+                        <option value="validator-1">Validator-1</option>
+                        <option value="validator-2">Validator-2</option>
+                        <option value="rpc-node">RPC Node</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Number of Lines:</label>
+                    <input type="number" id="logLines" value="100" min="10" max="1000" class="input">
+                </div>
+                
+                <button onclick="loadLogs()" class="btn btn-primary">Load Logs</button>
+                <button onclick="autoRefreshLogs()" class="btn btn-info" id="autoRefreshBtn">Auto Refresh: OFF</button>
+                
+                <div id="logsOutput" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,201 @@
+services:
+  # Validator Node 1 - Production Configuration
+  validator-1:
+    image: ethereum/client-go:v1.13.5
+    container_name: src-chain-validator-1
+    restart: unless-stopped
+    command:
+      - --datadir=/data
+      - --networkid=2024
+      # HTTP RPC - Restricted to internal network only
+      - --http
+      - --http.addr=172.20.0.10
+      - --http.port=8545
+      - --http.api=eth,net,web3,admin,miner,txpool
+      - --http.corsdomain=${ALLOWED_CORS_DOMAINS:-localhost}
+      - --http.vhosts=${ALLOWED_VHOSTS:-localhost}
+      # WebSocket - Restricted
+      - --ws
+      - --ws.addr=172.20.0.10
+      - --ws.port=8546
+      - --ws.api=eth,net,web3,admin,miner,txpool
+      - --ws.origins=${ALLOWED_WS_ORIGINS:-localhost}
+      # Mining/Validation
+      - --mine
+      - --miner.etherbase=0x58442e5F81dF6Ee374B1a5a4835019EAD3968223
+      - --unlock=0x58442e5F81dF6Ee374B1a5a4835019EAD3968223
+      - --password=/data/password.txt
+      # Network - Production settings
+      - --nodiscover
+      - --maxpeers=50
+      - --port=30303
+      - --ipcdisable
+      # Security - Remove insecure unlock in production
+      # Use external signing or hardware wallets instead
+      # - --allow-insecure-unlock  # REMOVED for production
+      # Logging
+      - --verbosity=3
+    ports:
+      # Only expose P2P port, RPC is internal only
+      - "30303:30303"
+      # RPC ports only exposed via reverse proxy in production
+    volumes:
+      - ./validator1-data:/data
+      - ./config/genesis.json:/data/genesis.json:ro
+      - ./config/password.txt:/data/password.txt:ro
+      - ./config/static-nodes.json:/data/static-nodes.json:ro
+    networks:
+      src-chain:
+        ipv4_address: 172.20.0.10
+    environment:
+      - NODE_NAME=validator-1
+    healthcheck:
+      test: ["CMD", "geth", "--exec", "eth.blockNumber", "attach", "http://172.20.0.10:8545"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 4G
+        reservations:
+          cpus: '1'
+          memory: 2G
+
+  # Validator Node 2 - Production Configuration
+  validator-2:
+    image: ethereum/client-go:v1.13.5
+    container_name: src-chain-validator-2
+    restart: unless-stopped
+    command:
+      - --datadir=/data
+      - --networkid=2024
+      # HTTP RPC - Restricted
+      - --http
+      - --http.addr=172.20.0.11
+      - --http.port=8545
+      - --http.api=eth,net,web3,admin,miner,txpool
+      - --http.corsdomain=${ALLOWED_CORS_DOMAINS:-localhost}
+      - --http.vhosts=${ALLOWED_VHOSTS:-localhost}
+      # WebSocket - Restricted
+      - --ws
+      - --ws.addr=172.20.0.11
+      - --ws.port=8546
+      - --ws.api=eth,net,web3,admin,miner,txpool
+      - --ws.origins=${ALLOWED_WS_ORIGINS:-localhost}
+      # Mining/Validation
+      - --mine
+      - --miner.etherbase=0x72617972142c685419F024032f55dD411247EF7a
+      - --unlock=0x72617972142c685419F024032f55dD411247EF7a
+      - --password=/data/password.txt
+      # Network
+      - --nodiscover
+      - --maxpeers=50
+      - --port=30303
+      - --bootnodes=enode://e0a241e63a03f8b24bfc9179dd57521e55905a00b231fc2c6911dd5dab29f63b84c17ede2fa54432cd75e27fe1d258fcdd9886b605e024dfcbe42c6a279ca294@172.20.0.10:30303
+      - --ipcdisable
+      # Security
+      # - --allow-insecure-unlock  # REMOVED for production
+      # Logging
+      - --verbosity=3
+    ports:
+      - "30304:30303"
+    volumes:
+      - ./validator2-data:/data
+      - ./config/genesis.json:/data/genesis.json:ro
+      - ./config/password.txt:/data/password.txt:ro
+      - ./config/static-nodes.json:/data/static-nodes.json:ro
+    networks:
+      src-chain:
+        ipv4_address: 172.20.0.11
+    depends_on:
+      validator-1:
+        condition: service_healthy
+    environment:
+      - NODE_NAME=validator-2
+    healthcheck:
+      test: ["CMD", "geth", "--exec", "eth.blockNumber", "attach", "http://172.20.0.11:8545"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 4G
+        reservations:
+          cpus: '1'
+          memory: 2G
+
+  # RPC Node - Production Configuration (Public-facing)
+  rpc-node:
+    image: ethereum/client-go:v1.13.5
+    container_name: src-chain-rpc-node
+    restart: unless-stopped
+    command:
+      - --datadir=/data
+      - --networkid=2024
+      # HTTP RPC - Public access (behind reverse proxy with auth)
+      - --http
+      - --http.addr=0.0.0.0
+      - --http.port=8545
+      - --http.api=eth,net,web3,txpool
+      - --http.corsdomain=${ALLOWED_CORS_DOMAINS:-*}
+      - --http.vhosts=${ALLOWED_VHOSTS:-*}
+      # WebSocket - Public access
+      - --ws
+      - --ws.addr=0.0.0.0
+      - --ws.port=8546
+      - --ws.api=eth,net,web3,txpool
+      - --ws.origins=${ALLOWED_WS_ORIGINS:-*}
+      # Network
+      - --nodiscover
+      - --maxpeers=100
+      - --port=30303
+      - --bootnodes=enode://e0a241e63a03f8b24bfc9179dd57521e55905a00b231fc2c6911dd5dab29f63b84c17ede2fa54432cd75e27fe1d258fcdd9886b605e024dfcbe42c6a279ca294@172.20.0.10:30303
+      - --ipcdisable
+      # No mining on RPC node
+      # Security - No admin APIs exposed
+      # Logging
+      - --verbosity=3
+    ports:
+      - "8549:8545"
+      - "8550:8546"
+      - "30305:30303"
+    volumes:
+      - ./rpc-node-data:/data
+      - ./config/genesis.json:/data/genesis.json:ro
+      - ./config/static-nodes.json:/data/static-nodes.json:ro
+    networks:
+      src-chain:
+        ipv4_address: 172.20.0.12
+    depends_on:
+      validator-1:
+        condition: service_healthy
+    environment:
+      - NODE_NAME=rpc-node
+    healthcheck:
+      test: ["CMD", "geth", "--exec", "eth.blockNumber", "attach", "http://172.20.0.12:8545"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 4G
+        reservations:
+          cpus: '1'
+          memory: 2G
+
+networks:
+  src-chain:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+

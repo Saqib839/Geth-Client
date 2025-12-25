@@ -6,11 +6,24 @@
   "scripts": {
     "setup": "./scripts/setup.sh",
     "deploy": "node scripts/deploy-contracts.js",
+    "deploy-contract": "node scripts/deploy-smart-contract.js",
     "test-chain": "node scripts/test-chain.js",
     "compile": "hardhat compile",
     "set-treasury": "node scripts/set-treasury-address.js",
     "transfer-from-treasury": "node scripts/transfer-from-treasury.js",
-    "test-bridge": "node scripts/test-bridge.js"
+    "test-bridge": "node scripts/test-bridge.js",
+    "send-tx": "node scripts/send-transaction.js",
+    "api-examples": "node scripts/api-examples.js",
+    "connect-nodes": "./scripts/connect-validators.sh",
+    "add-node": "./scripts/add-node.sh",
+    "start": "docker-compose up -d",
+    "start:prod": "docker-compose -f docker-compose.prod.yml up -d",
+    "stop": "docker-compose down",
+    "logs": "docker-compose logs -f",
+    "status": "docker-compose ps",
+    "ui": "node ui/server.js",
+    "ui:start": "node ui/server.js",
+    "start-all": "./start-ui.sh"
   },
   "keywords": [
     "src-chain",
@@ -21,11 +34,11 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "ethers": "^6.8.0"
+    "ethers": "^6.8.0",
+    "express": "^4.22.1"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^4.0.0",
     "hardhat": "^2.19.0"
   }
 }
-
