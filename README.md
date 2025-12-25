@@ -145,13 +145,26 @@ node -e "const { ethers } = require('ethers'); const w = ethers.Wallet.createRan
 chmod +x scripts/setup.sh
 
 # Start the chain (this will take 1-2 minutes)
+# The setup script automatically runs in detached mode (-d)
 ./scripts/setup.sh
 ```
 
+**Important**: The setup script uses `docker-compose up -d` which runs containers in the **background (detached mode)**. This means:
+- ✅ Containers keep running even if you close the terminal
+- ✅ You can use the terminal for other tasks
+- ✅ To view logs, use: `docker-compose logs -f`
+- ✅ To stop, use: `docker-compose down`
+
+**If you want to start manually** (instead of using setup.sh):
 ```bash
-  sudo docker ps
-  sudo docker-compose up
-  sudo ./scripts/setup.sh
+# Start in detached mode (background) - RECOMMENDED
+sudo docker-compose up -d
+
+# OR start in foreground (logs will stream, terminal blocked)
+sudo docker-compose up
+
+# After starting, connect validators
+sudo ./scripts/connect-validators.sh
 ```
 
 **What Happens**:
@@ -206,7 +219,6 @@ curl -X POST http://localhost:8545 \
 # Replace with your treasury address from Step 4
 TREASURY_ADDRESS=0x19780df188f4a62e727dba9fb38af6622a848dab
 TREASURY_ADDRESS=0xdCA03dF5864603c364f0B91715228Ee79d54b6a6
-
 
 # Check treasury balance
 curl -X POST http://localhost:8545 \
@@ -589,21 +601,30 @@ node test-manual.js
 ### Start/Stop Chain
 
 ```bash
-# Start chain
+# Start chain in BACKGROUND (detached mode) - RECOMMENDED
+# This allows you to use the terminal for other tasks
 docker-compose up -d
 
-# Stop chain (keeps data)
+# Start chain in FOREGROUND (logs stream, terminal blocked)
+docker-compose up
+# Press Ctrl+C to stop (containers will stop)
+
+# Stop chain (keeps data, containers remain)
 docker-compose stop
 
-# Start again
+# Start again (if stopped with 'stop')
 docker-compose start
 
-# Stop and remove (keeps data)
+# Stop and remove containers (keeps data)
 docker-compose down
 
 # Stop and delete everything (WARNING: deletes blockchain data)
 docker-compose down -v
 ```
+
+**Running in Background vs Foreground**:
+- **Background (`-d`)**: Containers run in background, you can use terminal for other tasks
+- **Foreground (no `-d`)**: Logs stream to terminal, terminal is blocked until you press Ctrl+C
 
 ### View Logs
 

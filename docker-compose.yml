@@ -66,7 +66,7 @@ services:
       - --nodiscover
       - --maxpeers=2
       - --port=30303
-      - --bootnodes=enode://a0fbbb9a1f62eb902eab215d224e30fa9b6eb3017ec824e490185a3dc4b2d2055c6dabd66a8d13360cd63852a67126504507478707eae0d368bf688f66474f8c@172.20.0.10:30303
+      - --bootnodes=enode://e0a241e63a03f8b24bfc9179dd57521e55905a00b231fc2c6911dd5dab29f63b84c17ede2fa54432cd75e27fe1d258fcdd9886b605e024dfcbe42c6a279ca294@172.20.0.10:30303
       - --ipcdisable
     ports:
       - "8547:8545"
@@ -106,6 +106,7 @@ services:
       - --nodiscover
       - --maxpeers=2
       - --port=30303
+      - --bootnodes=enode://e0a241e63a03f8b24bfc9179dd57521e55905a00b231fc2c6911dd5dab29f63b84c17ede2fa54432cd75e27fe1d258fcdd9886b605e024dfcbe42c6a279ca294@172.20.0.10:30303
       - --ipcdisable
     ports:
       - "8549:8545"
