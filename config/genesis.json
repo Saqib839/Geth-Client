@@ -18,31 +18,39 @@
   },
   "difficulty": "0x1",
   "gasLimit": "0x8000000",
-  "extraData": "0x000000000000000000000000000000000000000000000000000000000000000098703c7698ab05421558abc27ee673d26e88577dfcdf42a9b57a57512a5308e7f12064f767b0fb13c4398771f38cc2d7c8fce5e92acfeae55d1a84f6eb32fa78891bb113ee32c041f38066aa38d54cd164318fe9a61631f508cf950d1441a795a66c96e10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "extraData": "0x00000000000000000000000000000000000000000000000000000000000000000a3118af9aed0ff353ec04e8494f7f40fe16d762ab8f2ca342fd68030522df760614c829eeaa63048f00b42bafdefedc1c763ab77e357caf677bbb5633bb46751eda24c359b36511c3ff6312ec461a1dece691c94627f4d837fe696223236c6c95dee083aaecb993d48ae0fc16246d5fcd3fcb2ef5bd2a3d36a7114c3583db60989028c23c7eeb818b2b282e0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
   "alloc": {
     "0xDAeF06C0f7824467d497612F1B0F81FECc47AeAe": {
       "balance": "1000000000000000000000000000",
       "comment": "Company Treasury - 1,000,000,000 SRC (1 billion) - Total Supply"
     },
-    "0x98703C7698aB05421558AbC27Ee673d26e88577D": {
+    "0x0A3118af9aeD0Ff353Ec04e8494F7f40fe16d762": {
       "balance": "0",
       "comment": "Validator-1 - 0 SRC for operations"
     },
-    "0xFCDF42A9B57a57512a5308e7F12064f767B0fb13": {
+    "0xaB8f2Ca342fd68030522df760614c829EeaA6304": {
       "balance": "0",
       "comment": "Validator-2 - 0 SRC for operations"
     },
-    "0xC4398771F38Cc2D7c8Fce5e92acFeaE55D1a84F6": {
+    "0x8f00b42bafDEfeDc1c763Ab77e357CAF677BBB56": {
       "balance": "0",
       "comment": "Validator-3 - 0 SRC for operations"
     },
-    "0xeB32fa78891Bb113eE32C041f38066aa38d54Cd1": {
+    "0x33Bb46751EDA24C359B36511C3fF6312EC461a1d": {
       "balance": "0",
       "comment": "Validator-4 - 0 SRC for operations"
     },
-    "0x64318fe9a61631F508cf950D1441a795A66C96E1": {
+    "0xeCE691c94627F4d837fe696223236c6C95Dee083": {
       "balance": "0",
       "comment": "Validator-5 - 0 SRC for operations"
+    },
+    "0xaAECB993D48ae0fc16246d5fcD3fcb2Ef5Bd2a3D": {
+      "balance": "0",
+      "comment": "Validator-6 - 0 SRC for operations"
+    },
+    "0x36a7114c3583Db60989028c23c7eEb818b2b282e": {
+      "balance": "0",
+      "comment": "Validator-7 - 0 SRC for operations"
     }
   },
   "_comment": {

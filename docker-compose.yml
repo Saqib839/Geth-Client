@@ -10,7 +10,7 @@ services:
     command:
       - |
         echo "$$VALIDATOR_PASSWORD" > /data/password.txt &&
-        exec geth --datadir=/data --networkid=$${NETWORK_ID:-2024} --http --http.addr=0.0.0.0 --http.port=8545 --http.api=eth,net,web3,personal,admin,miner,txpool --http.corsdomain=* --http.vhosts=* --ws --ws.addr=0.0.0.0 --ws.port=8546 --ws.api=eth,net,web3,personal,admin,miner,txpool --ws.origins=* --allow-insecure-unlock --mine --miner.etherbase=$${VALIDATOR1_ADDRESS:-0x7946Eb97b0b8ac4528D0faDA9873b0036a18216e} --unlock=$${VALIDATOR1_ADDRESS:-0x7946Eb97b0b8ac4528D0faDA9873b0036a18216e} --password=/data/password.txt --nodiscover --maxpeers=5 --port=30303  --ipcdisable
+        exec geth --datadir=/data --networkid=$${NETWORK_ID:-2024} --http --http.addr=0.0.0.0 --http.port=8545 --http.api=eth,net,web3,personal,admin,miner,txpool --http.corsdomain=* --http.vhosts=* --ws --ws.addr=0.0.0.0 --ws.port=8546 --ws.api=eth,net,web3,personal,admin,miner,txpool --ws.origins=* --allow-insecure-unlock --mine --miner.etherbase=$${VALIDATOR1_ADDRESS:-0xe429A6c32e99C05C3a56B559dA7666018a633045} --unlock=$${VALIDATOR1_ADDRESS:-0xe429A6c32e99C05C3a56B559dA7666018a633045} --password=/data/password.txt --nodiscover --maxpeers=7 --port=30303  --ipcdisable
     ports:
       - "8545:8545"
       - "8546:8546"
@@ -35,7 +35,7 @@ services:
     command:
       - |
         echo "$$VALIDATOR_PASSWORD" > /data/password.txt &&
-        exec geth --datadir=/data --networkid=$${NETWORK_ID:-2024} --http --http.addr=0.0.0.0 --http.port=8545 --http.api=eth,net,web3,personal,admin,miner,txpool --http.corsdomain=* --http.vhosts=* --ws --ws.addr=0.0.0.0 --ws.port=8546 --ws.api=eth,net,web3,personal,admin,miner,txpool --ws.origins=* --allow-insecure-unlock --mine --miner.etherbase=$${VALIDATOR2_ADDRESS:-0xc3036B1C6842E5cE46570E013dE4cD281699c3dc} --unlock=$${VALIDATOR2_ADDRESS:-0xc3036B1C6842E5cE46570E013dE4cD281699c3dc} --password=/data/password.txt --nodiscover --maxpeers=5 --port=30303 --bootnodes=$${VALIDATOR1_BOOTNODE:-enode://e0a241e63a03f8b24bfc9179dd57521e55905a00b231fc2c6911dd5dab29f63b84c17ede2fa54432cd75e27fe1d258fcdd9886b605e024dfcbe42c6a279ca294@172.20.0.10:30303} --ipcdisable
+        exec geth --datadir=/data --networkid=$${NETWORK_ID:-2024} --http --http.addr=0.0.0.0 --http.port=8545 --http.api=eth,net,web3,personal,admin,miner,txpool --http.corsdomain=* --http.vhosts=* --ws --ws.addr=0.0.0.0 --ws.port=8546 --ws.api=eth,net,web3,personal,admin,miner,txpool --ws.origins=* --allow-insecure-unlock --mine --miner.etherbase=$${VALIDATOR2_ADDRESS:-0xa586b907C7Cf8564aD206d3cB375616cB606fe91} --unlock=$${VALIDATOR2_ADDRESS:-0xa586b907C7Cf8564aD206d3cB375616cB606fe91} --password=/data/password.txt --nodiscover --maxpeers=7 --port=30303 --bootnodes=$${VALIDATOR1_BOOTNODE:-enode://e0a241e63a03f8b24bfc9179dd57521e55905a00b231fc2c6911dd5dab29f63b84c17ede2fa54432cd75e27fe1d258fcdd9886b605e024dfcbe42c6a279ca294@172.20.0.10:30303} --ipcdisable
     ports:
       - "8547:8545"
       - "8548:8546"
@@ -61,7 +61,7 @@ services:
     command:
       - |
         echo "$$VALIDATOR_PASSWORD" > /data/password.txt &&
-        exec geth --datadir=/data --networkid=$${NETWORK_ID:-2024} --http --http.addr=0.0.0.0 --http.port=8545 --http.api=eth,net,web3,personal,admin,miner,txpool --http.corsdomain=* --http.vhosts=* --ws --ws.addr=0.0.0.0 --ws.port=8546 --ws.api=eth,net,web3,personal,admin,miner,txpool --ws.origins=* --allow-insecure-unlock --mine --miner.etherbase=$${VALIDATOR3_ADDRESS:-0xB22A3a15b5Bce3E9c546D733472c103a9C0ad862} --unlock=$${VALIDATOR3_ADDRESS:-0xB22A3a15b5Bce3E9c546D733472c103a9C0ad862} --password=/data/password.txt --nodiscover --maxpeers=5 --port=30303 --bootnodes=$${VALIDATOR1_BOOTNODE:-enode://e0a241e63a03f8b24bfc9179dd57521e55905a00b231fc2c6911dd5dab29f63b84c17ede2fa54432cd75e27fe1d258fcdd9886b605e024dfcbe42c6a279ca294@172.20.0.10:30303} --ipcdisable
+        exec geth --datadir=/data --networkid=$${NETWORK_ID:-2024} --http --http.addr=0.0.0.0 --http.port=8545 --http.api=eth,net,web3,personal,admin,miner,txpool --http.corsdomain=* --http.vhosts=* --ws --ws.addr=0.0.0.0 --ws.port=8546 --ws.api=eth,net,web3,personal,admin,miner,txpool --ws.origins=* --allow-insecure-unlock --mine --miner.etherbase=$${VALIDATOR3_ADDRESS:-0x4FA24606098587c92ffAD66cc01a92cCf2824f7e} --unlock=$${VALIDATOR3_ADDRESS:-0x4FA24606098587c92ffAD66cc01a92cCf2824f7e} --password=/data/password.txt --nodiscover --maxpeers=7 --port=30303 --bootnodes=$${VALIDATOR1_BOOTNODE:-enode://e0a241e63a03f8b24bfc9179dd57521e55905a00b231fc2c6911dd5dab29f63b84c17ede2fa54432cd75e27fe1d258fcdd9886b605e024dfcbe42c6a279ca294@172.20.0.10:30303} --ipcdisable
     ports:
       - "8549:8545"
       - "8550:8546"
@@ -87,7 +87,7 @@ services:
     command:
       - |
         echo "$$VALIDATOR_PASSWORD" > /data/password.txt &&
-        exec geth --datadir=/data --networkid=$${NETWORK_ID:-2024} --http --http.addr=0.0.0.0 --http.port=8545 --http.api=eth,net,web3,personal,admin,miner,txpool --http.corsdomain=* --http.vhosts=* --ws --ws.addr=0.0.0.0 --ws.port=8546 --ws.api=eth,net,web3,personal,admin,miner,txpool --ws.origins=* --allow-insecure-unlock --mine --miner.etherbase=$${VALIDATOR4_ADDRESS:-0xC12dB8e500f14b0141fD00615C59a9d339b3eD64} --unlock=$${VALIDATOR4_ADDRESS:-0xC12dB8e500f14b0141fD00615C59a9d339b3eD64} --password=/data/password.txt --nodiscover --maxpeers=5 --port=30303 --bootnodes=$${VALIDATOR1_BOOTNODE:-enode://e0a241e63a03f8b24bfc9179dd57521e55905a00b231fc2c6911dd5dab29f63b84c17ede2fa54432cd75e27fe1d258fcdd9886b605e024dfcbe42c6a279ca294@172.20.0.10:30303} --ipcdisable
+        exec geth --datadir=/data --networkid=$${NETWORK_ID:-2024} --http --http.addr=0.0.0.0 --http.port=8545 --http.api=eth,net,web3,personal,admin,miner,txpool --http.corsdomain=* --http.vhosts=* --ws --ws.addr=0.0.0.0 --ws.port=8546 --ws.api=eth,net,web3,personal,admin,miner,txpool --ws.origins=* --allow-insecure-unlock --mine --miner.etherbase=$${VALIDATOR4_ADDRESS:-0x21c683f8cd58080BabcEaf840810E9cd6d781376} --unlock=$${VALIDATOR4_ADDRESS:-0x21c683f8cd58080BabcEaf840810E9cd6d781376} --password=/data/password.txt --nodiscover --maxpeers=7 --port=30303 --bootnodes=$${VALIDATOR1_BOOTNODE:-enode://e0a241e63a03f8b24bfc9179dd57521e55905a00b231fc2c6911dd5dab29f63b84c17ede2fa54432cd75e27fe1d258fcdd9886b605e024dfcbe42c6a279ca294@172.20.0.10:30303} --ipcdisable
     ports:
       - "8551:8545"
       - "8552:8546"
@@ -113,7 +113,7 @@ services:
     command:
       - |
         echo "$$VALIDATOR_PASSWORD" > /data/password.txt &&
-        exec geth --datadir=/data --networkid=$${NETWORK_ID:-2024} --http --http.addr=0.0.0.0 --http.port=8545 --http.api=eth,net,web3,personal,admin,miner,txpool --http.corsdomain=* --http.vhosts=* --ws --ws.addr=0.0.0.0 --ws.port=8546 --ws.api=eth,net,web3,personal,admin,miner,txpool --ws.origins=* --allow-insecure-unlock --mine --miner.etherbase=$${VALIDATOR5_ADDRESS:-0x635E01811eb6edCe7678B1bFc971dfFE555428e4} --unlock=$${VALIDATOR5_ADDRESS:-0x635E01811eb6edCe7678B1bFc971dfFE555428e4} --password=/data/password.txt --nodiscover --maxpeers=5 --port=30303 --bootnodes=$${VALIDATOR1_BOOTNODE:-enode://e0a241e63a03f8b24bfc9179dd57521e55905a00b231fc2c6911dd5dab29f63b84c17ede2fa54432cd75e27fe1d258fcdd9886b605e024dfcbe42c6a279ca294@172.20.0.10:30303} --ipcdisable
+        exec geth --datadir=/data --networkid=$${NETWORK_ID:-2024} --http --http.addr=0.0.0.0 --http.port=8545 --http.api=eth,net,web3,personal,admin,miner,txpool --http.corsdomain=* --http.vhosts=* --ws --ws.addr=0.0.0.0 --ws.port=8546 --ws.api=eth,net,web3,personal,admin,miner,txpool --ws.origins=* --allow-insecure-unlock --mine --miner.etherbase=$${VALIDATOR5_ADDRESS:-0x194B800Ce262BFF71537BAf01E1eA1A8FEeDe7c8} --unlock=$${VALIDATOR5_ADDRESS:-0x194B800Ce262BFF71537BAf01E1eA1A8FEeDe7c8} --password=/data/password.txt --nodiscover --maxpeers=7 --port=30303 --bootnodes=$${VALIDATOR1_BOOTNODE:-enode://e0a241e63a03f8b24bfc9179dd57521e55905a00b231fc2c6911dd5dab29f63b84c17ede2fa54432cd75e27fe1d258fcdd9886b605e024dfcbe42c6a279ca294@172.20.0.10:30303} --ipcdisable
     ports:
       - "8553:8545"
       - "8554:8546"
@@ -128,6 +128,58 @@ services:
       - validator-1
     environment:
       - NODE_NAME=validator-5
+
+  # Validator Node 6
+  validator-6:
+    image: ethereum/client-go:v1.13.5
+    container_name: src-chain-validator-6
+    env_file:
+      - .env
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        echo "$$VALIDATOR_PASSWORD" > /data/password.txt &&
+        exec geth --datadir=/data --networkid=$${NETWORK_ID:-2024} --http --http.addr=0.0.0.0 --http.port=8545 --http.api=eth,net,web3,personal,admin,miner,txpool --http.corsdomain=* --http.vhosts=* --ws --ws.addr=0.0.0.0 --ws.port=8546 --ws.api=eth,net,web3,personal,admin,miner,txpool --ws.origins=* --allow-insecure-unlock --mine --miner.etherbase=$${VALIDATOR6_ADDRESS:-0x7a17aa6064f6CDCa25868BbC15f99718E5932Da1} --unlock=$${VALIDATOR6_ADDRESS:-0x7a17aa6064f6CDCa25868BbC15f99718E5932Da1} --password=/data/password.txt --nodiscover --maxpeers=7 --port=30303 --bootnodes=$${VALIDATOR1_BOOTNODE:-enode://e0a241e63a03f8b24bfc9179dd57521e55905a00b231fc2c6911dd5dab29f63b84c17ede2fa54432cd75e27fe1d258fcdd9886b605e024dfcbe42c6a279ca294@172.20.0.10:30303} --ipcdisable
+    ports:
+      - "8555:8545"
+      - "8556:8546"
+      - "30308:30303"
+    volumes:
+      - ./validator6-data:/data
+      - ./config/genesis.json:/data/genesis.json:ro
+    networks:
+      src-chain:
+        ipv4_address: 172.20.0.15
+    depends_on:
+      - validator-1
+    environment:
+      - NODE_NAME=validator-6
+
+  # Validator Node 7
+  validator-7:
+    image: ethereum/client-go:v1.13.5
+    container_name: src-chain-validator-7
+    env_file:
+      - .env
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        echo "$$VALIDATOR_PASSWORD" > /data/password.txt &&
+        exec geth --datadir=/data --networkid=$${NETWORK_ID:-2024} --http --http.addr=0.0.0.0 --http.port=8545 --http.api=eth,net,web3,personal,admin,miner,txpool --http.corsdomain=* --http.vhosts=* --ws --ws.addr=0.0.0.0 --ws.port=8546 --ws.api=eth,net,web3,personal,admin,miner,txpool --ws.origins=* --allow-insecure-unlock --mine --miner.etherbase=$${VALIDATOR7_ADDRESS:-0xfc7f9198872FC854bEfB109623e9fB5208cc7cc5} --unlock=$${VALIDATOR7_ADDRESS:-0xfc7f9198872FC854bEfB109623e9fB5208cc7cc5} --password=/data/password.txt --nodiscover --maxpeers=7 --port=30303 --bootnodes=$${VALIDATOR1_BOOTNODE:-enode://e0a241e63a03f8b24bfc9179dd57521e55905a00b231fc2c6911dd5dab29f63b84c17ede2fa54432cd75e27fe1d258fcdd9886b605e024dfcbe42c6a279ca294@172.20.0.10:30303} --ipcdisable
+    ports:
+      - "8557:8545"
+      - "8558:8546"
+      - "30309:30303"
+    volumes:
+      - ./validator7-data:/data
+      - ./config/genesis.json:/data/genesis.json:ro
+    networks:
+      src-chain:
+        ipv4_address: 172.20.0.16
+    depends_on:
+      - validator-1
+    environment:
+      - NODE_NAME=validator-7
 
   # RPC Node 1 (Non-validator)
   rpc-node:
@@ -151,20 +203,20 @@ services:
       - --ws.origins=*
       - --allow-insecure-unlock
       - --nodiscover
-      - --maxpeers=5
+      - --maxpeers=7
       - --port=30303
       - --bootnodes=${VALIDATOR1_BOOTNODE:-enode://e0a241e63a03f8b24bfc9179dd57521e55905a00b231fc2c6911dd5dab29f63b84c17ede2fa54432cd75e27fe1d258fcdd9886b605e024dfcbe42c6a279ca294@172.20.0.10:30303}
       - --ipcdisable
     ports:
-      - "8555:8545"
-      - "8556:8546"
-      - "30308:30303"
+      - "8559:8545"
+      - "8560:8546"
+      - "30310:30303"
     volumes:
       - ./rpc-node-data:/data
       - ./config/genesis.json:/data/genesis.json:ro
     networks:
       src-chain:
-        ipv4_address: 172.20.0.15
+        ipv4_address: 172.20.0.17
     depends_on:
       - validator-1
     environment:

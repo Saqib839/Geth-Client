@@ -105,6 +105,12 @@ for i in $(seq 1 $NUM_VALIDATORS); do
         
         VALIDATOR_ADDRESSES[$i]=$ADDRESS
         echo "    Address: $ADDRESS"
+        
+        # Fix permissions so keystore files are accessible from host
+        if [ -d "$VALIDATOR_DIR/keystore" ]; then
+            sudo chown -R $(id -u):$(id -g) "$VALIDATOR_DIR/keystore" 2>/dev/null || true
+            sudo chmod -R 755 "$VALIDATOR_DIR/keystore" 2>/dev/null || true
+        fi
     fi
 done
 

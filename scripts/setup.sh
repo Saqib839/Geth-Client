@@ -86,19 +86,20 @@ if [ ! -f config/genesis.json ]; then
     exit 1
 fi
 
-# Check if validator addresses are set in .env
-VALIDATOR_ADDRESSES_SET=true
+# Check if validators have keystore files (source of truth - check this first)
+MISSING_KEYSTORES=false
 for i in $(seq 1 $NUM_VALIDATORS); do
-    VAR_NAME="VALIDATOR${i}_ADDRESS"
-    if [ -z "${!VAR_NAME}" ]; then
-        VALIDATOR_ADDRESSES_SET=false
+    VALIDATOR_DIR="$PROJECT_DIR/validator${i}-data"
+    if [ ! -d "$VALIDATOR_DIR/keystore" ] || [ -z "$(ls -A "$VALIDATOR_DIR/keystore" 2>/dev/null)" ]; then
+        MISSING_KEYSTORES=true
         break
     fi
 done
 
-if [ "$VALIDATOR_ADDRESSES_SET" = false ]; then
-    echo -e "${YELLOW}⚠ Validator addresses not found in .env${NC}"
-    echo "  Running initialize-validators.sh to generate accounts..."
+# Only run initialize-validators.sh once if keystores are missing
+if [ "$MISSING_KEYSTORES" = true ]; then
+    echo -e "${YELLOW}⚠ Validator keystore files not found${NC}"
+    echo "  Running initialize-validators.sh to create accounts..."
     if [ -f "$SCRIPT_DIR/initialize-validators.sh" ]; then
         chmod +x "$SCRIPT_DIR/initialize-validators.sh"
         "$SCRIPT_DIR/initialize-validators.sh"
@@ -116,34 +117,12 @@ fi
 # Check if docker-compose.yml needs to be regenerated
 if [ ! -f "$PROJECT_DIR/docker-compose.yml" ] || ! grep -q "validator-${NUM_VALIDATORS}:" "$PROJECT_DIR/docker-compose.yml" 2>/dev/null; then
     echo -e "${YELLOW}⚠ docker-compose.yml may need regeneration${NC}"
-    echo "  Run: ./scripts/generate-docker-compose.sh"
-    echo "  Or continuing with existing docker-compose.yml..."
-fi
-
-# Check if validators have keystore files
-MISSING_KEYSTORES=false
-for i in $(seq 1 $NUM_VALIDATORS); do
-    VALIDATOR_DIR="$PROJECT_DIR/validator${i}-data"
-    if [ ! -d "$VALIDATOR_DIR/keystore" ] || [ -z "$(ls -A "$VALIDATOR_DIR/keystore" 2>/dev/null)" ]; then
-        MISSING_KEYSTORES=true
-        break
-    fi
-done
-
-if [ "$MISSING_KEYSTORES" = true ]; then
-    echo -e "${YELLOW}⚠ Validator keystore files not found${NC}"
-    echo "  Running initialize-validators.sh to create accounts..."
-    if [ -f "$SCRIPT_DIR/initialize-validators.sh" ]; then
-        chmod +x "$SCRIPT_DIR/initialize-validators.sh"
-        "$SCRIPT_DIR/initialize-validators.sh"
-        # Reload .env after initialization
-        if [ -f "$PROJECT_DIR/.env" ]; then
-            source "$PROJECT_DIR/.env"
-        fi
+    echo "  Running generate-docker-compose.sh..."
+    if [ -f "$SCRIPT_DIR/generate-docker-compose.sh" ]; then
+        chmod +x "$SCRIPT_DIR/generate-docker-compose.sh"
+        "$SCRIPT_DIR/generate-docker-compose.sh"
     else
-        echo -e "${YELLOW}Error: initialize-validators.sh not found!${NC}"
-        echo "  Please run: ./scripts/initialize-validators.sh"
-        exit 1
+        echo "  Warning: generate-docker-compose.sh not found, continuing with existing docker-compose.yml..."
     fi
 fi
 
@@ -171,7 +150,7 @@ for i in $(seq 1 $NUM_VALIDATORS); do
         GETH_TIME=$(stat -c %Y "$GETH_DIR" 2>/dev/null || echo "0")
         if [ "$GENESIS_TIME" -gt "$GETH_TIME" ]; then
             echo -e "${YELLOW}⚠${NC} Genesis.json is newer than validator-${i} data, re-initializing..."
-            rm -rf "$GETH_DIR"
+            sudo rm -rf "$GETH_DIR"
             NEEDS_INIT=true
         fi
     fi
@@ -184,6 +163,10 @@ for i in $(seq 1 $NUM_VALIDATORS); do
             -v "$PROJECT_DIR/config/genesis.json:/genesis.json:ro" \
             ethereum/client-go:v1.13.5 \
             --datadir /data init /genesis.json
+        
+        # Fix permissions so data is accessible from host
+        sudo chown -R $(id -u):$(id -g) "$VALIDATOR_DIR" 2>/dev/null || true
+        sudo chmod -R 755 "$VALIDATOR_DIR" 2>/dev/null || true
         
         echo -e "${GREEN}✓${NC} Validator-${i} initialized"
     else
@@ -212,7 +195,7 @@ if [ "$NUM_RPC_NODES" -gt 0 ]; then
             GETH_TIME=$(stat -c %Y "$GETH_DIR" 2>/dev/null || echo "0")
             if [ "$GENESIS_TIME" -gt "$GETH_TIME" ]; then
                 echo -e "${YELLOW}⚠${NC} Genesis.json is newer than RPC node-${i} data, re-initializing..."
-                rm -rf "$GETH_DIR"
+                sudo rm -rf "$GETH_DIR"
                 NEEDS_INIT=true
             fi
         fi
@@ -225,6 +208,10 @@ if [ "$NUM_RPC_NODES" -gt 0 ]; then
                 -v "$PROJECT_DIR/config/genesis.json:/genesis.json:ro" \
                 ethereum/client-go:v1.13.5 \
                 --datadir /data init /genesis.json
+            
+            # Fix permissions so data is accessible from host
+            sudo chown -R $(id -u):$(id -g) "$RPC_DIR" 2>/dev/null || true
+            sudo chmod -R 755 "$RPC_DIR" 2>/dev/null || true
             
             echo -e "${GREEN}✓${NC} RPC node-${i} initialized"
         else
