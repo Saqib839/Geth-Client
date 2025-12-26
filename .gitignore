@@ -1,13 +1,13 @@
 # Environment
 .env
 config/password.txt
+docker-compose.yml.backup*
 
 # Node modules
 node_modules/
 
 # Blockchain data
-validator1-data/
-validator2-data/
+/validator*
 rpc-node-data/
 
 # Build artifacts

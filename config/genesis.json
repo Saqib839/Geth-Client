@@ -1,6 +1,6 @@
 {
   "config": {
-    "chainId": 2024,
+    "chainId": 529130,
     "homesteadBlock": 0,
     "eip150Block": 0,
     "eip155Block": 0,
@@ -18,19 +18,31 @@
   },
   "difficulty": "0x1",
   "gasLimit": "0x8000000",
-  "extraData": "0x000000000000000000000000000000000000000000000000000000000000000058442e5f81df6ee374b1a5a4835019ead396822372617972142c685419f024032f55dd411247ef7a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "extraData": "0x000000000000000000000000000000000000000000000000000000000000000098703c7698ab05421558abc27ee673d26e88577dfcdf42a9b57a57512a5308e7f12064f767b0fb13c4398771f38cc2d7c8fce5e92acfeae55d1a84f6eb32fa78891bb113ee32c041f38066aa38d54cd164318fe9a61631f508cf950d1441a795a66c96e10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
   "alloc": {
     "0xDAeF06C0f7824467d497612F1B0F81FECc47AeAe": {
       "balance": "1000000000000000000000000000",
       "comment": "Company Treasury - 1,000,000,000 SRC (1 billion) - Total Supply"
     },
-    "0x58442e5F81dF6Ee374B1a5a4835019EAD3968223": {
-      "balance": "1000000000000000000000000",
-      "comment": "Validator-1 - 1,000,000 SRC for operations"
+    "0x98703C7698aB05421558AbC27Ee673d26e88577D": {
+      "balance": "0",
+      "comment": "Validator-1 - 0 SRC for operations"
     },
-    "0x72617972142c685419F024032f55dD411247EF7a": {
-      "balance": "1000000000000000000000000",
-      "comment": "Validator-2 - 1,000,000 SRC for operations"
+    "0xFCDF42A9B57a57512a5308e7F12064f767B0fb13": {
+      "balance": "0",
+      "comment": "Validator-2 - 0 SRC for operations"
+    },
+    "0xC4398771F38Cc2D7c8Fce5e92acFeaE55D1a84F6": {
+      "balance": "0",
+      "comment": "Validator-3 - 0 SRC for operations"
+    },
+    "0xeB32fa78891Bb113eE32C041f38066aa38d54Cd1": {
+      "balance": "0",
+      "comment": "Validator-4 - 0 SRC for operations"
+    },
+    "0x64318fe9a61631F508cf950D1441a795A66C96E1": {
+      "balance": "0",
+      "comment": "Validator-5 - 0 SRC for operations"
     }
   },
   "_comment": {
@@ -43,7 +55,6 @@
     },
     "allocation": {
       "treasury": "1,000,000,000 SRC (1 billion) - 100% of total supply",
-      "validators": "1,000,000 SRC each for operational expenses",
       "note": "Replace TREASURY_WALLET_ADDRESS_PLACEHOLDER with actual treasury wallet address"
     }
   }

@@ -5,9 +5,25 @@
 
 set -e
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+# Load environment variables from .env if it exists
+if [ -f "$PROJECT_DIR/.env" ]; then
+    source "$PROJECT_DIR/.env"
+fi
+
+# Set defaults
+NUM_VALIDATORS=${NUM_VALIDATORS:-2}
+NUM_RPC_NODES=${NUM_RPC_NODES:-1}
+
 echo "========================================="
 echo "Re-initialize Chain with New Genesis"
 echo "========================================="
+echo ""
+echo "Configuration:"
+echo "  Validators: ${NUM_VALIDATORS}"
+echo "  RPC Nodes: ${NUM_RPC_NODES}"
 echo ""
 echo "⚠️  WARNING: This will DELETE all existing blockchain data!"
 echo "   All transactions, blocks, and state will be lost."
@@ -46,25 +62,40 @@ node scripts/set-treasury-address.js
 
 echo ""
 echo -e "${YELLOW}Step 2: Stopping chain...${NC}"
-cd "$(dirname "$0")/.."
+cd "$PROJECT_DIR"
 docker-compose down
 
 echo ""
 echo -e "${YELLOW}Step 3: Removing old blockchain data...${NC}"
-echo "Removing validator1-data/geth..."
-rm -rf validator1-data/geth
-rm -f validator1-data/geth.ipc
-rm -f validator1-data/genesis.json
 
-echo "Removing validator2-data/geth..."
-rm -rf validator2-data/geth
-rm -f validator2-data/geth.ipc
-rm -f validator2-data/genesis.json
+# Remove validator data
+for i in $(seq 1 $NUM_VALIDATORS); do
+    VALIDATOR_DIR="$PROJECT_DIR/validator${i}-data"
+    if [ -d "$VALIDATOR_DIR" ]; then
+        echo "Removing validator${i}-data/geth..."
+        rm -rf "$VALIDATOR_DIR/geth"
+        rm -f "$VALIDATOR_DIR/geth.ipc"
+        rm -f "$VALIDATOR_DIR/genesis.json"
+    fi
+done
 
-echo "Removing rpc-node-data/geth..."
-rm -rf rpc-node-data/geth
-rm -f rpc-node-data/geth.ipc
-rm -f rpc-node-data/genesis.json
+# Remove RPC node data
+if [ "$NUM_RPC_NODES" -gt 0 ]; then
+    for i in $(seq 1 $NUM_RPC_NODES); do
+        if [ "$NUM_RPC_NODES" -eq 1 ]; then
+            RPC_DIR="$PROJECT_DIR/rpc-node-data"
+        else
+            RPC_DIR="$PROJECT_DIR/rpc-node${i}-data"
+        fi
+        
+        if [ -d "$RPC_DIR" ]; then
+            echo "Removing rpc-node${i}-data/geth..."
+            rm -rf "$RPC_DIR/geth"
+            rm -f "$RPC_DIR/geth.ipc"
+            rm -f "$RPC_DIR/genesis.json"
+        fi
+    done
+fi
 
 echo -e "${GREEN}✓ Old data removed${NC}"
 
@@ -79,8 +110,9 @@ echo -e "${GREEN}=========================================${NC}"
 echo ""
 echo "The chain is now using the new genesis configuration with:"
 echo "  - Treasury: $TREASURY_ADDRESS (1,000,000,000 SRC)"
-echo "  - Validator-1: 1,000,000 SRC"
-echo "  - Validator-2: 1,000,000 SRC"
+for i in $(seq 1 $NUM_VALIDATORS); do
+    echo "  - Validator-${i}: 1,000,000 SRC"
+done
 echo ""
 echo "Next steps:"
 echo "  1. Verify treasury balance:"
