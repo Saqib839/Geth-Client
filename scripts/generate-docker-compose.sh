@@ -34,9 +34,10 @@ services:
 EOF
 
 # Generate validator services
+# Validators start from port 8547 (RPC node uses fixed port 8545)
 for i in $(seq 1 $NUM_VALIDATORS); do
-    HTTP_PORT=$((8545 + (i - 1) * 2))
-    WS_PORT=$((8546 + (i - 1) * 2))
+    HTTP_PORT=$((8547 + (i - 1) * 2))
+    WS_PORT=$((8548 + (i - 1) * 2))
     P2P_PORT=$((30303 + (i - 1)))
     IP_ADDRESS="172.20.0.$((9 + i))"
     VALIDATOR_ADDRESS_VAR="VALIDATOR${i}_ADDRESS"
@@ -95,15 +96,21 @@ VALIDATOR_EOF
 done
 
 # Generate RPC node services
+# RPC node-1 always uses fixed port 8545
 if [ "$NUM_RPC_NODES" -gt 0 ]; then
     for i in $(seq 1 $NUM_RPC_NODES); do
-        # Calculate RPC node ports: start after all validators
-        # Validators use: 8545, 8547, 8549, 8551, 8553, ... (8545 + (i-1)*2)
-        # RPC nodes use: 8545 + NUM_VALIDATORS*2, 8545 + NUM_VALIDATORS*2 + 1, ...
+        # RPC node-1 uses fixed port 8545
+        # Additional RPC nodes use ports after validators
+        if [ "$i" -eq 1 ]; then
+            HTTP_PORT=8545
+            WS_PORT=8546
+        else
+            # Additional RPC nodes: 8547 + NUM_VALIDATORS*2 + (i-2)
+            HTTP_PORT=$((8547 + NUM_VALIDATORS * 2 + (i - 2)))
+            WS_PORT=$((HTTP_PORT + 1))
+        fi
         # P2P ports: Validators use 30303, 30304, 30305, ... (30303 + (i-1))
         # RPC nodes use: 30303 + NUM_VALIDATORS, 30303 + NUM_VALIDATORS + 1, ...
-        HTTP_PORT=$((8545 + NUM_VALIDATORS * 2 + (i - 1)))
-        WS_PORT=$((HTTP_PORT + 1))
         P2P_PORT=$((30303 + NUM_VALIDATORS + (i - 1)))
         
         if [ "$NUM_RPC_NODES" -eq 1 ]; then

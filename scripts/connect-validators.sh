@@ -70,7 +70,8 @@ declare -a VALIDATOR_PORTS
 declare -a VALIDATOR_IPS
 
 for i in $(seq 1 $NUM_VALIDATORS); do
-    PORT=$((8545 + (i - 1) * 2))
+    # Validators start from port 8547 (RPC node uses fixed port 8545)
+    PORT=$((8547 + (i - 1) * 2))
     IP="172.20.0.$((9 + i))"
     
     VALIDATOR_PORTS[$i]=$PORT
@@ -143,10 +144,14 @@ if [ "$NUM_RPC_NODES" -gt 0 ]; then
     declare -a RPC_PEERS
     
     for i in $(seq 1 $NUM_RPC_NODES); do
-        # Calculate RPC node port: starts after all validators
-        # Validators use: 8545, 8547, 8549, 8551, 8553, ... (8545 + (i-1)*2)
-        # RPC nodes use: 8545 + NUM_VALIDATORS*2, 8545 + NUM_VALIDATORS*2 + 1, ...
-        PORT=$((8545 + NUM_VALIDATORS * 2 + (i - 1)))
+        # RPC node-1 always uses fixed port 8545
+        # Additional RPC nodes use ports after validators
+        if [ "$i" -eq 1 ]; then
+            PORT=8545
+        else
+            # Additional RPC nodes: 8547 + NUM_VALIDATORS*2 + (i-2)
+            PORT=$((8547 + NUM_VALIDATORS * 2 + (i - 2)))
+        fi
         IP="172.20.0.$((9 + NUM_VALIDATORS + i))"
         
         RPC_PORTS[$i]=$PORT

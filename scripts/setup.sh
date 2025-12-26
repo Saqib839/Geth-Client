@@ -280,20 +280,26 @@ echo "  Validators: ${NUM_VALIDATORS}"
 echo "  RPC Nodes: ${NUM_RPC_NODES}"
 echo ""
 echo "RPC Endpoints:"
+# RPC node-1 always uses fixed port 8545
+if [ "$NUM_RPC_NODES" -gt 0 ]; then
+    if [ "$NUM_RPC_NODES" -eq 1 ]; then
+        echo "  RPC Node: http://localhost:8545"
+    else
+        for i in $(seq 1 $NUM_RPC_NODES); do
+            if [ "$i" -eq 1 ]; then
+                echo "  RPC Node-${i}: http://localhost:8545"
+            else
+                PORT=$((8547 + NUM_VALIDATORS * 2 + (i - 2)))
+                echo "  RPC Node-${i}: http://localhost:${PORT}"
+            fi
+        done
+    fi
+fi
+# Validators start from port 8547
 for i in $(seq 1 $NUM_VALIDATORS); do
-    PORT=$((8545 + (i - 1) * 2))
+    PORT=$((8547 + (i - 1) * 2))
     echo "  Validator-${i} RPC: http://localhost:${PORT}"
 done
-if [ "$NUM_RPC_NODES" -gt 0 ]; then
-    for i in $(seq 1 $NUM_RPC_NODES); do
-        PORT=$((8545 + NUM_VALIDATORS * 2 + (i - 1)))
-        if [ "$NUM_RPC_NODES" -eq 1 ]; then
-            echo "  RPC Node: http://localhost:${PORT}"
-        else
-            echo "  RPC Node-${i}: http://localhost:${PORT}"
-        fi
-    done
-fi
 echo ""
 echo "To view logs:"
 echo "  docker-compose logs -f validator-1"

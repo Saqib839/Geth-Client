@@ -21,24 +21,29 @@ if (process.env.RPC_URL) {
 const RPC_URLS = [];
 const NODE_NAMES = [];
 
-// Add validator URLs
-// Validator-1: 8545, Validator-2: 8547, Validator-3: 8549, etc.
-// Pattern: 8545 + (i-1)*2
-for (let i = 1; i <= NUM_VALIDATORS; i++) {
-    const port = 8545 + (i - 1) * 2;
-    RPC_URLS.push(`${RPC_URL_BASE}:${port}`);
-    NODE_NAMES.push(`Validator-${i}`);
-}
-
-// Add RPC node URLs
-// RPC Node: starts after all validators
-// Pattern: 8545 + NUM_VALIDATORS * 2 + (i-1)
+// Add RPC node URLs first (RPC node-1 always uses port 8545)
 if (NUM_RPC_NODES > 0) {
     for (let i = 1; i <= NUM_RPC_NODES; i++) {
-        const port = 8545 + NUM_VALIDATORS * 2 + (i - 1);
+        // RPC node-1 uses fixed port 8545
+        // Additional RPC nodes use ports after validators
+        let port;
+        if (i === 1) {
+            port = 8545;
+        } else {
+            port = 8547 + NUM_VALIDATORS * 2 + (i - 2);
+        }
         RPC_URLS.push(`${RPC_URL_BASE}:${port}`);
         NODE_NAMES.push(`RPC Node${NUM_RPC_NODES > 1 ? `-${i}` : ""}`);
     }
+}
+
+// Add validator URLs
+// Validators start from port 8547 (RPC node uses 8545)
+// Pattern: 8547 + (i-1)*2
+for (let i = 1; i <= NUM_VALIDATORS; i++) {
+    const port = 8547 + (i - 1) * 2;
+    RPC_URLS.push(`${RPC_URL_BASE}:${port}`);
+    NODE_NAMES.push(`Validator-${i}`);
 }
 
 async function testChain() {
