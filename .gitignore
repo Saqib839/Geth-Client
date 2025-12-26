@@ -2,6 +2,7 @@
 .env
 config/password.txt
 docker-compose.yml.backup*
+*.pem
 
 # Node modules
 node_modules/
