@@ -7,9 +7,13 @@ docker-compose.yml.backup*
 # Node modules
 node_modules/
 
-# Blockchain data
-/validator*
-/rpc-node*
+# Blockchain data (Geth - will be removed during migration)
+# /validator*
+# /rpc-node*
+
+# XDC Subnet generated files
+generated/
+*.backup
 
 # Build artifacts
 artifacts/
