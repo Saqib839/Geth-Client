@@ -25,7 +25,9 @@
     "balance": "node -r dotenv/config scripts/check-balance.js",
     "balance:check": "node -r dotenv/config scripts/check-balance.js",
     "validator-key": "node scripts/get-validator-key.js",
-    "init-env": "cp .env.example .env && echo 'Created .env file. Please edit it with your values.'"
+    "init-env": "cp .env.example .env && echo 'Created .env file. Please edit it with your values.'",
+    "cleanup": "./cleanup.sh",
+    "clean": "./cleanup.sh"
   },
   "keywords": [
     "src-chain",
