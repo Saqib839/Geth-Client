@@ -9,7 +9,7 @@ node_modules/
 
 # Blockchain data
 /validator*
-rpc-node-data/
+/rpc-node*
 
 # Build artifacts
 artifacts/

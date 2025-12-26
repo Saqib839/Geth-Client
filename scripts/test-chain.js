@@ -26,11 +26,14 @@ if (NUM_RPC_NODES > 0) {
     for (let i = 1; i <= NUM_RPC_NODES; i++) {
         // RPC node-1 uses fixed port 8545
         // Additional RPC nodes use ports after validators
+        // Last validator WS port: 8548 + (NUM_VALIDATORS-1)*2
+        // RPC node-i HTTP: last_validator_ws + 1 + (i-2)*2
         let port;
         if (i === 1) {
             port = 8545;
         } else {
-            port = 8547 + NUM_VALIDATORS * 2 + (i - 2);
+            const lastValidatorWS = 8548 + (NUM_VALIDATORS - 1) * 2;
+            port = lastValidatorWS + 1 + (i - 2) * 2;
         }
         RPC_URLS.push(`${RPC_URL_BASE}:${port}`);
         NODE_NAMES.push(`RPC Node${NUM_RPC_NODES > 1 ? `-${i}` : ""}`);

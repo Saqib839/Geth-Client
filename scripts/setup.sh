@@ -289,7 +289,10 @@ if [ "$NUM_RPC_NODES" -gt 0 ]; then
             if [ "$i" -eq 1 ]; then
                 echo "  RPC Node-${i}: http://localhost:8545"
             else
-                PORT=$((8547 + NUM_VALIDATORS * 2 + (i - 2)))
+                # Last validator WS port: 8548 + (NUM_VALIDATORS-1)*2
+                # RPC node-i HTTP: last_validator_ws + 1 + (i-2)*2
+                LAST_VALIDATOR_WS=$((8548 + (NUM_VALIDATORS - 1) * 2))
+                PORT=$((LAST_VALIDATOR_WS + 1 + (i - 2) * 2))
                 echo "  RPC Node-${i}: http://localhost:${PORT}"
             fi
         done

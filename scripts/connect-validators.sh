@@ -146,11 +146,13 @@ if [ "$NUM_RPC_NODES" -gt 0 ]; then
     for i in $(seq 1 $NUM_RPC_NODES); do
         # RPC node-1 always uses fixed port 8545
         # Additional RPC nodes use ports after validators
+        # Last validator WS port: 8548 + (NUM_VALIDATORS-1)*2
+        # RPC node-i HTTP: last_validator_ws + 1 + (i-2)*2
         if [ "$i" -eq 1 ]; then
             PORT=8545
         else
-            # Additional RPC nodes: 8547 + NUM_VALIDATORS*2 + (i-2)
-            PORT=$((8547 + NUM_VALIDATORS * 2 + (i - 2)))
+            LAST_VALIDATOR_WS=$((8548 + (NUM_VALIDATORS - 1) * 2))
+            PORT=$((LAST_VALIDATOR_WS + 1 + (i - 2) * 2))
         fi
         IP="172.20.0.$((9 + NUM_VALIDATORS + i))"
         
