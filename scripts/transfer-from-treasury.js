@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 // Configuration from environment
-const RPC_URL = process.env.RPC_URL || process.env.RPC_URL_RPC_NODE || "http://localhost:8545";
+const RPC_URL = process.env.RPC_URL || "http://localhost:8545";
 const TREASURY_PRIVATE_KEY = process.env.TREASURY_PRIVATE_KEY;
 const TREASURY_ADDRESS = process.env.TREASURY_ADDRESS;
 const RECIPIENT_ADDRESS = process.env.RECIPIENT_ADDRESS;
