@@ -1,6 +1,7 @@
 # Environment
 .env
 config/password.txt
+*.pem
 
 # Node modules
 node_modules/
