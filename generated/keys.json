@@ -1,0 +1,42 @@
+{
+  "key1": {
+    "PrivateKey": "0xfed3c698bd466c8c87ee232a07189a4826e1a83022ecb954516f4db7d8bcdc2c",
+    "0x": "0x33260Eaa6775854d95aDb9C98C51105C1FADf4f4",
+    "short": "33260Eaa6775854d95aDb9C98C51105C1FADf4f4"
+  },
+  "key2": {
+    "PrivateKey": "0xacaf2b06b25c7f8775a556a19a0cc535917b800d3adbe27136617b3b6959e651",
+    "0x": "0x7dF090446CADe3d333daf8B94C86a3675e07B80c",
+    "short": "7dF090446CADe3d333daf8B94C86a3675e07B80c"
+  },
+  "key3": {
+    "PrivateKey": "0xa8670c59500184d0195cbbd741410d3a4a6f53c0cdad3657c3cdc2f37eddd627",
+    "0x": "0xFB430C8aB437ecF414bbbd5B31581e212c3f72A5",
+    "short": "FB430C8aB437ecF414bbbd5B31581e212c3f72A5"
+  },
+  "key4": {
+    "PrivateKey": "0xc7541b7481c8f46be91dfafc679944258ed20dcb4114776e12dfed35524162fa",
+    "0x": "0x7870599b589CaD0D08c5d57245569302dec8503a",
+    "short": "7870599b589CaD0D08c5d57245569302dec8503a"
+  },
+  "key5": {
+    "PrivateKey": "0xda722785f7bbc2d45e6b814221a89b999ec64892da23ef01d13d0f3446976db5",
+    "0x": "0x38265827D8248C23833D245218B8CD98d22252FF",
+    "short": "38265827D8248C23833D245218B8CD98d22252FF"
+  },
+  "key6": {
+    "PrivateKey": "0x74193fa201db0128196ddf4225ee9f97471509e172a1bd964a39b2e34297e351",
+    "0x": "0xcCfA7dCBfF675F118D2e761F4D920FEdDb6B9532",
+    "short": "cCfA7dCBfF675F118D2e761F4D920FEdDb6B9532"
+  },
+  "key7": {
+    "PrivateKey": "0xfce5be752a628ce47ea7574cce6f3c4b4a5d7de731c27c196c7c61602f737b6a",
+    "0x": "0xEbF1F03dAe49F549fC82d46dE82893498af27ACF",
+    "short": "EbF1F03dAe49F549fC82d46dE82893498af27ACF"
+  },
+  "Grandmaster": {
+    "PrivateKey": "0x65b05269b8b7200cd06bce51d0b8c87bab6fd41d49eded5b51441543a4ba1196",
+    "0x": "0xAe9DA1d02c68205e26A30D4D4bFB4c71e7cd484d",
+    "short": "Ae9DA1d02c68205e26A30D4D4bFB4c71e7cd484d"
+  }
+}

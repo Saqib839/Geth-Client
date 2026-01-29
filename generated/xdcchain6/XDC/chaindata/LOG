@@ -1,0 +1,16 @@
+=============== Dec 26, 2025 (UTC) ===============
+21:57:17.493578 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+21:57:17.503235 db@open opening
+21:57:17.503965 version@stat F·[] S·0B[] Sc·[]
+21:57:17.507334 db@janitor F·2 G·0
+21:57:17.507552 db@open done T·4.147816ms
+=============== Dec 26, 2025 (UTC) ===============
+21:57:17.982973 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+21:57:17.983279 version@stat F·[] S·0B[] Sc·[]
+21:57:17.983344 db@open opening
+21:57:17.983440 journal@recovery F·1
+21:57:17.990791 journal@recovery recovering @1
+21:57:18.002439 memdb@flush created L0@2 N·31 S·2KiB "\x02\xc1\xb6..0_\x06,v21":"\xb8\xb5\x0e..^P\x1d,v17"
+21:57:18.007085 version@stat F·[1] S·2KiB[2KiB] Sc·[0.25]
+21:57:18.022859 db@janitor F·3 G·0
+21:57:18.023958 db@open done T·40.603389ms

@@ -1,0 +1,216 @@
+services:
+  subnet1:
+    image: xinfinorg/xdcsubnets:v0.3.2
+    volumes:
+      - ${HOSTPWD}/xdcchain1:/work/xdcchain
+      - ${HOSTPWD}/genesis.json:/work/genesis.json
+    restart: always
+    env_file:
+      - subnet1.env
+    profiles:
+      - machine1
+    ports:
+      - 20303:20303/tcp
+      - 20303:20303/udp
+      - 8545:8545/tcp
+      - 8545:8545/udp
+      - 9555:9555/tcp
+      - 9555:9555/udp
+    networks:
+      docker_net:
+        ipv4_address: 192.168.25.11
+  subnet2:
+    image: xinfinorg/xdcsubnets:v0.3.2
+    volumes:
+      - ${HOSTPWD}/xdcchain2:/work/xdcchain
+      - ${HOSTPWD}/genesis.json:/work/genesis.json
+    restart: always
+    env_file:
+      - subnet2.env
+    profiles:
+      - machine1
+    ports:
+      - 20304:20304/tcp
+      - 20304:20304/udp
+      - 8546:8546/tcp
+      - 8546:8546/udp
+      - 9556:9556/tcp
+      - 9556:9556/udp
+    networks:
+      docker_net:
+        ipv4_address: 192.168.25.12
+  subnet3:
+    image: xinfinorg/xdcsubnets:v0.3.2
+    volumes:
+      - ${HOSTPWD}/xdcchain3:/work/xdcchain
+      - ${HOSTPWD}/genesis.json:/work/genesis.json
+    restart: always
+    env_file:
+      - subnet3.env
+    profiles:
+      - machine1
+    ports:
+      - 20305:20305/tcp
+      - 20305:20305/udp
+      - 8547:8547/tcp
+      - 8547:8547/udp
+      - 9557:9557/tcp
+      - 9557:9557/udp
+    networks:
+      docker_net:
+        ipv4_address: 192.168.25.13
+  subnet4:
+    image: xinfinorg/xdcsubnets:v0.3.2
+    volumes:
+      - ${HOSTPWD}/xdcchain4:/work/xdcchain
+      - ${HOSTPWD}/genesis.json:/work/genesis.json
+    restart: always
+    env_file:
+      - subnet4.env
+    profiles:
+      - machine1
+    ports:
+      - 20306:20306/tcp
+      - 20306:20306/udp
+      - 8548:8548/tcp
+      - 8548:8548/udp
+      - 9558:9558/tcp
+      - 9558:9558/udp
+    networks:
+      docker_net:
+        ipv4_address: 192.168.25.14
+  subnet5:
+    image: xinfinorg/xdcsubnets:v0.3.2
+    volumes:
+      - ${HOSTPWD}/xdcchain5:/work/xdcchain
+      - ${HOSTPWD}/genesis.json:/work/genesis.json
+    restart: always
+    env_file:
+      - subnet5.env
+    profiles:
+      - machine1
+    ports:
+      - 20307:20307/tcp
+      - 20307:20307/udp
+      - 8549:8549/tcp
+      - 8549:8549/udp
+      - 9559:9559/tcp
+      - 9559:9559/udp
+    networks:
+      docker_net:
+        ipv4_address: 192.168.25.15
+  subnet6:
+    image: xinfinorg/xdcsubnets:v0.3.2
+    volumes:
+      - ${HOSTPWD}/xdcchain6:/work/xdcchain
+      - ${HOSTPWD}/genesis.json:/work/genesis.json
+    restart: always
+    env_file:
+      - subnet6.env
+    profiles:
+      - machine1
+    ports:
+      - 20308:20308/tcp
+      - 20308:20308/udp
+      - 8550:8550/tcp
+      - 8550:8550/udp
+      - 9560:9560/tcp
+      - 9560:9560/udp
+    networks:
+      docker_net:
+        ipv4_address: 192.168.25.16
+  subnet7:
+    image: xinfinorg/xdcsubnets:v0.3.2
+    volumes:
+      - ${HOSTPWD}/xdcchain7:/work/xdcchain
+      - ${HOSTPWD}/genesis.json:/work/genesis.json
+    restart: always
+    env_file:
+      - subnet7.env
+    profiles:
+      - machine1
+    ports:
+      - 20309:20309/tcp
+      - 20309:20309/udp
+      - 8551:8551/tcp
+      - 8551:8551/udp
+      - 9561:9561/tcp
+      - 9561:9561/udp
+    networks:
+      docker_net:
+        ipv4_address: 192.168.25.17
+  bootnode:
+    image: xinfinorg/xdcsubnets:v0.3.1
+    restart: always
+    env_file: common.env
+    volumes:
+      - ${HOSTPWD}/bootnodes:/work/bootnodes
+    entrypoint:
+      - bash
+      - /work/start-bootnode.sh
+    command:
+      - '-verbosity'
+      - '6'
+      - '-nodekey'
+      - bootnode.key
+    ports:
+      - 20301:20301/tcp
+      - 20301:20301/udp
+    profiles:
+      - machine1
+    networks:
+      docker_net:
+        ipv4_address: 192.168.25.51
+  relayer:
+    image: xinfinorg/xdc-relayer:v0.3.1
+    restart: always
+    env_file: common.env
+    ports:
+      - '5215:5215'
+    profiles:
+      - services
+    networks:
+      docker_net:
+        ipv4_address: 192.168.25.52
+  stats:
+    image: xinfinorg/subnet-stats-service:v0.1.11
+    restart: always
+    env_file: common.env
+    volumes:
+      - ${HOSTPWD}/stats-service/logs:/app/logs
+    ports:
+      - '5213:5213'
+    profiles:
+      - services
+    networks:
+      docker_net:
+        ipv4_address: 192.168.25.53
+  frontend:
+    image: xinfinorg/subnet-frontend:v0.1.12
+    restart: always
+    env_file: common.env
+    volumes:
+      - ${HOSTPWD}/common.env:/app/.env.local
+    ports:
+      - '5214:5214'
+    profiles:
+      - services
+    networks:
+      docker_net:
+        ipv4_address: 192.168.25.54
+  subswap_frontend:
+    image: xinfinorg/subswap-frontend:v0.1.0
+    restart: always
+    volumes:
+      - >-
+        ${HOSTPWD}/subswap-frontend.config.json:/app/subswap-frontend.config.json
+    ports:
+      - '5216:5216'
+    profiles:
+      - subswap
+    networks:
+      docker_net:
+        ipv4_address: 192.168.25.55
+networks:
+  docker_net:
+    external: true

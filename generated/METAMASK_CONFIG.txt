@@ -1,0 +1,30 @@
+========================================
+MetaMask Configuration for SRC Chain
+========================================
+
+Network Name: SRC Chain
+RPC URL: http://13.221.190.192:8545
+Chain ID: 529130
+Currency Symbol: SRC
+
+Alternative RPC Endpoints:
+- http://13.221.190.192:8545 (subnet1)
+- http://13.221.190.192:8546 (subnet2)
+- http://13.221.190.192:8547 (subnet3)
+- http://13.221.190.192:8548 (subnet4)
+- http://13.221.190.192:8549 (subnet5)
+- http://13.221.190.192:8550 (subnet6)
+- http://13.221.190.192:8551 (subnet7)
+
+Block Explorer: (Leave blank)
+
+========================================
+Configuration Summary
+========================================
+Chain ID: 529130
+Chain Name: SRC Chain
+Token Symbol: SRC
+Total Supply: 1,000,000,000 SRC
+Treasury Address: 0x84453956C918aD6cdb1E48452D96cc83133FF1f2
+Treasury Balance: 1,000,000,000 SRC
+Validators: 7 (all with 0 balance)

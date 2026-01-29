@@ -1,0 +1,102 @@
+{
+  "config": {
+    "chainId": 529130,
+    "homesteadBlock": 1,
+    "eip150Block": 2,
+    "eip150Hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "eip155Block": 3,
+    "eip158Block": 3,
+    "byzantiumBlock": 4,
+    "XDPoS": {
+      "networkName": "SRC Chain",
+      "denom": "SRC",
+      "period": 2,
+      "epoch": 900,
+      "reward": 2,
+      "rewardCheckpoint": 900,
+      "gap": 450,
+      "foudationWalletAddr": "0x84453956C918aD6cdb1E48452D96cc83133FF1f2",
+      "SkipV1Validation": false,
+      "v2": {
+        "switchBlock": 0,
+        "config": {
+          "switchRound": 0,
+          "minePeriod": 2,
+          "timeoutSyncThreshold": 3,
+          "timeoutPeriod": 10,
+          "certificateThreshold": 0.667
+        },
+        "allConfigs": {
+          "0": {
+            "switchRound": 0,
+            "minePeriod": 2,
+            "timeoutSyncThreshold": 3,
+            "timeoutPeriod": 10,
+            "certificateThreshold": 0.667
+          }
+        },
+        "SkipV2Validation": false
+      }
+    }
+  },
+  "nonce": "0x0",
+  "timestamp": "0x694efa2a",
+  "extraData": "0x000000000000000000000000000000000000000000000000000000000000000033260eaa6775854d95adb9c98c51105c1fadf4f438265827d8248c23833d245218b8cd98d22252ff7870599b589cad0d08c5d57245569302dec8503a7df090446cade3d333daf8b94c86a3675e07b80cccfa7dcbff675f118d2e761f4d920feddb6b9532ebf1f03dae49f549fc82d46de82893498af27acffb430c8ab437ecf414bbbd5b31581e212c3f72a50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "gasLimit": "0x47b760",
+  "difficulty": "0x1",
+  "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "coinbase": "0x0000000000000000000000000000000000000000",
+  "alloc": {
+    "0000000000000000000000000000000000000000": {
+      "balance": "0x0"
+    },
+    "0000000000000000000000000000000000000001": {
+      "balance": "0x0"
+    },
+    "0x84453956c918ad6cdb1e48452d96cc83133ff1f2": {
+      "balance": "0x33b2e3c9fd0803ce8000000"
+    },
+    "0x33260eaa6775854d95adb9c98c51105c1fadf4f4": {
+      "balance": "0x0"
+    },
+    "0x38265827d8248c23833d245218b8cd98d22252ff": {
+      "balance": "0x0"
+    },
+    "0x7870599b589cad0d08c5d57245569302dec8503a": {
+      "balance": "0x0"
+    },
+    "0x7df090446cade3d333daf8b94c86a3675e07b80c": {
+      "balance": "0x0"
+    },
+    "0xccfa7dcbff675f118d2e761f4d920feddb6b9532": {
+      "balance": "0x0"
+    },
+    "0xebf1f03dae49f549fc82d46de82893498af27acf": {
+      "balance": "0x0"
+    },
+    "0xfb430c8ab437ecf414bbbd5b31581e212c3f72a5": {
+      "balance": "0x0"
+    }
+  },
+  "validators": [
+    "0x33260eaa6775854d95adb9c98c51105c1fadf4f4",
+    "0x38265827d8248c23833d245218b8cd98d22252ff",
+    "0x7870599b589cad0d08c5d57245569302dec8503a",
+    "0x7df090446cade3d333daf8b94c86a3675e07b80c",
+    "0xccfa7dcbff675f118d2e761f4d920feddb6b9532",
+    "0xebf1f03dae49f549fc82d46de82893498af27acf",
+    "0xfb430c8ab437ecf414bbbd5b31581e212c3f72a5"
+  ],
+  "nextValidators": [
+    "0x33260eaa6775854d95adb9c98c51105c1fadf4f4",
+    "0x38265827d8248c23833d245218b8cd98d22252ff",
+    "0x7870599b589cad0d08c5d57245569302dec8503a",
+    "0x7df090446cade3d333daf8b94c86a3675e07b80c",
+    "0xccfa7dcbff675f118d2e761f4d920feddb6b9532",
+    "0xebf1f03dae49f549fc82d46de82893498af27acf",
+    "0xfb430c8ab437ecf414bbbd5b31581e212c3f72a5"
+  ],
+  "number": "0x0",
+  "gasUsed": "0x0",
+  "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+}
